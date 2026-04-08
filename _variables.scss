@@ -1,0 +1,136 @@
+// ─── Collatz Loops — Design Variables ────────────────────────────────────────
+// Theme-sensitive values are exposed as CSS custom properties.
+// SCSS variables here are used only to compute the initial :root values.
+
+// ── Static (theme-independent) ───────────────────────────────────────────────
+$amber:      #e8a020;
+$amber-dim:  #b07a18;
+$amber-glow-dark:  rgba(232, 160, 32, 0.12);
+$amber-glow-light: rgba(232, 160, 32, 0.15);
+
+$teal:       #2ec4a0;
+$teal-dim:   #1a8a70;
+$teal-glow-dark:  rgba(46, 196, 160, 0.1);
+$teal-glow-light: rgba(46, 196, 160, 0.12);
+
+$purple:     #9b7fe8;
+$purple-dim: #6a4fc4;
+$purple-glow-dark:  rgba(155, 127, 232, 0.12);
+$purple-glow-light: rgba(155, 127, 232, 0.14);
+
+$red:        #e85c5c;
+
+$font-serif: 'Instrument Serif', Georgia, serif;
+$font-mono:  'DM Mono', 'Courier New', monospace;
+$font-sans:  'DM Sans', sans-serif;
+
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 14px;
+
+// ── CSS custom properties (theme tokens) ─────────────────────────────────────
+// Referenced everywhere as var(--cl-*)
+// Dark theme is the default; light overrides set on [data-theme="light"]
+
+:root {
+  // Backgrounds
+  --cl-bg:       #0b0e14;
+  --cl-panel:    #0f1319;
+  --cl-panel-2:  #141820;
+
+  // Borders
+  --cl-border:     rgba(255, 255, 255, 0.07);
+  --cl-border-mid: rgba(255, 255, 255, 0.12);
+
+  // Grid overlay
+  --cl-grid-line:  rgba(255, 255, 255, 0.025);
+  --cl-grid-glow:  rgba(232, 160, 32, 0.04);
+
+  // Text
+  --cl-text:       #e8e4da;
+  --cl-text-2:     #8a8680;
+  --cl-text-dim:   #4a4845;
+
+  // Accents (theme-stable — same in both themes)
+  --cl-amber:      #{$amber};
+  --cl-amber-dim:  #{$amber-dim};
+  --cl-amber-glow: #{$amber-glow-dark};
+  --cl-teal:       #{$teal};
+  --cl-teal-dim:   #{$teal-dim};
+  --cl-teal-glow:  #{$teal-glow-dark};
+  --cl-purple:     #{$purple};
+  --cl-purple-dim: #{$purple-dim};
+  --cl-purple-glow:#{$purple-glow-dark};
+  --cl-red:        #{$red};
+
+  // Theme toggle button
+  --cl-toggle-bg:     rgba(255,255,255,0.05);
+  --cl-toggle-border: rgba(255,255,255,0.12);
+}
+
+[data-theme="light"] {
+  --cl-bg:       #f4f1eb;
+  --cl-panel:    #faf8f4;
+  --cl-panel-2:  #eeebe3;
+
+  --cl-border:     rgba(0, 0, 0, 0.08);
+  --cl-border-mid: rgba(0, 0, 0, 0.14);
+
+  --cl-grid-line:  rgba(0, 0, 0, 0.04);
+  --cl-grid-glow:  rgba(232, 160, 32, 0.06);
+
+  --cl-text:       #1a1814;
+  --cl-text-2:     #6b6660;
+  --cl-text-dim:   #aaa59e;
+
+  --cl-amber-glow: #{$amber-glow-light};
+  --cl-teal-glow:  #{$teal-glow-light};
+  --cl-purple-glow:#{$purple-glow-light};
+
+  --cl-toggle-bg:     rgba(0,0,0,0.04);
+  --cl-toggle-border: rgba(0,0,0,0.14);
+}
+
+// ── Mixins ───────────────────────────────────────────────────────────────────
+
+@mixin hoverable-number {
+  cursor: help;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+  text-decoration-color: var(--cl-text-dim);
+}
+
+@mixin scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cl-border-mid) transparent;
+
+  &::-webkit-scrollbar { width: 4px; height: 4px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb { background: var(--cl-border-mid); border-radius: 2px; }
+}
+
+@mixin panel-base {
+  background: var(--cl-panel);
+  border: 1px solid var(--cl-border);
+  border-radius: $radius-lg;
+  padding: 1.75rem;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cl-border-mid), transparent);
+  }
+}
+
+@mixin mono-label {
+  font-family: $font-mono;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cl-text-dim);
+}
