@@ -1,0 +1,335 @@
+/* ── Collatz Loops — Home page styles ─────────────────────────────────────── */
+/* Shares CSS custom properties with the sub-pages for consistent theming.    */
+
+:root {
+  --cl-bg:          #0b0e14;
+  --cl-panel:       #0f1319;
+  --cl-panel-2:     #141820;
+  --cl-border:      rgba(255,255,255,0.07);
+  --cl-border-mid:  rgba(255,255,255,0.12);
+  --cl-grid-line:   rgba(255,255,255,0.025);
+  --cl-grid-glow:   rgba(232,160,32,0.04);
+  --cl-text:        #e8e4da;
+  --cl-text-2:      #8a8680;
+  --cl-text-dim:    #4a4845;
+  --cl-amber:       #e8a020;
+  --cl-amber-dim:   #b07a18;
+  --cl-amber-glow:  rgba(232,160,32,0.12);
+  --cl-teal:        #2ec4a0;
+  --cl-teal-dim:    #1a8a70;
+  --cl-teal-glow:   rgba(46,196,160,0.1);
+  --cl-purple:      #9b7fe8;
+  --cl-purple-dim:  #6a4fc4;
+  --cl-purple-glow: rgba(155,127,232,0.12);
+  --cl-toggle-bg:     rgba(255,255,255,0.05);
+  --cl-toggle-border: rgba(255,255,255,0.12);
+}
+
+[data-theme="light"] {
+  --cl-bg:          #f4f1eb;
+  --cl-panel:       #faf8f4;
+  --cl-panel-2:     #eeebe3;
+  --cl-border:      rgba(0,0,0,0.08);
+  --cl-border-mid:  rgba(0,0,0,0.14);
+  --cl-grid-line:   rgba(0,0,0,0.04);
+  --cl-grid-glow:   rgba(232,160,32,0.06);
+  --cl-text:        #1a1814;
+  --cl-text-2:      #6b6660;
+  --cl-text-dim:    #aaa59e;
+  --cl-amber-glow:  rgba(232,160,32,0.15);
+  --cl-teal-glow:   rgba(46,196,160,0.12);
+  --cl-purple-glow: rgba(155,127,232,0.14);
+  --cl-toggle-bg:     rgba(0,0,0,0.04);
+  --cl-toggle-border: rgba(0,0,0,0.14);
+}
+
+/* ── Reset ─────────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+
+body {
+  background: var(--cl-bg);
+  color: var(--cl-text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.2s, color 0.2s;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ── Background grid ───────────────────────────────────────────────────────── */
+
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(var(--cl-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cl-grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-grid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, var(--cl-grid-glow) 0%, transparent 70%);
+}
+
+/* ── Header ────────────────────────────────────────────────────────────────── */
+
+.site-header {
+  position: relative;
+  z-index: 10;
+  border-bottom: 1px solid var(--cl-border);
+  padding: 1.25rem 2rem;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.wordmark {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  flex: 1;
+}
+
+.wordmark-main { color: var(--cl-text); }
+.wordmark-accent {
+  color: var(--cl-amber);
+  font-style: italic;
+  margin-left: 0.35em;
+}
+
+/* ── Theme toggle ──────────────────────────────────────────────────────────── */
+
+.theme-toggle {
+  display: flex;
+  background: var(--cl-toggle-bg);
+  border: 1px solid var(--cl-toggle-border);
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.theme-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  color: var(--cl-text-2);
+  transition: background 0.15s, color 0.15s;
+}
+
+.theme-btn:hover { color: var(--cl-text); }
+
+.theme-btn.active {
+  background: var(--cl-amber-glow);
+  color: var(--cl-amber);
+}
+
+.theme-btn + .theme-btn {
+  border-left: 1px solid var(--cl-toggle-border);
+}
+
+/* ── Main ──────────────────────────────────────────────────────────────────── */
+
+.main {
+  position: relative;
+  z-index: 10;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 2rem 3rem;
+}
+
+/* ── Intro ─────────────────────────────────────────────────────────────────── */
+
+.intro {
+  margin-bottom: 3rem;
+}
+
+.intro-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cl-amber);
+  margin-bottom: 1rem;
+}
+
+.intro-heading {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--cl-text);
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.intro-body {
+  font-size: 0.95rem;
+  color: var(--cl-text-2);
+  max-width: 480px;
+}
+
+/* ── Cards ─────────────────────────────────────────────────────────────────── */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--cl-panel);
+  border: 1px solid var(--cl-border);
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cl-border-mid), transparent);
+}
+
+.card:not(.card--soon):hover {
+  border-color: var(--cl-border-mid);
+  transform: translateY(-2px);
+}
+
+.card--soon {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Formula banner at top of each card */
+.card-formula {
+  padding: 2rem 1.75rem 1.5rem;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 3rem;
+  font-style: italic;
+  line-height: 1;
+  border-bottom: 1px solid var(--cl-border);
+}
+
+.card--collatz   .card-formula { background: var(--cl-amber-glow); }
+.card--freestyle .card-formula { background: var(--cl-teal-glow); }
+.card--irrational .card-formula { background: var(--cl-purple-glow); }
+
+.cf-a   { color: var(--cl-amber); }
+.cf-x   { color: var(--cl-text-dim); }
+.cf-b   { color: var(--cl-teal); }
+.cf-op  { color: var(--cl-text-dim); font-size: 0.6em; }
+
+.card--freestyle .cf-a  { color: var(--cl-teal); }
+.card--freestyle .cf-x  { color: var(--cl-text-dim); }
+.card--irrational .cf-a { color: var(--cl-purple); }
+.card--irrational .cf-b { color: var(--cl-amber); }
+
+.card-body {
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.card-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cl-amber);
+  background: var(--cl-amber-glow);
+  border: 1px solid var(--cl-amber-dim);
+  border-radius: 100px;
+  padding: 3px 10px;
+  align-self: flex-start;
+}
+
+.card-tag--soon {
+  color: var(--cl-text-dim);
+  background: transparent;
+  border-color: var(--cl-border-mid);
+}
+
+.card-title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--cl-text);
+  letter-spacing: -0.01em;
+}
+
+.card-desc {
+  font-size: 0.85rem;
+  color: var(--cl-text-2);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.card-cta {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--cl-amber);
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  transition: gap 0.15s;
+}
+
+.card:not(.card--soon):hover .card-cta { gap: 0.7em; }
+
+.card-arrow { transition: transform 0.15s; }
+.card:not(.card--soon):hover .card-arrow { transform: translateX(3px); }
+
+.card-cta--disabled {
+  color: var(--cl-text-dim);
+}
+
+/* ── Footer ────────────────────────────────────────────────────────────────── */
+
+.site-footer {
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid var(--cl-border);
+  padding: 1rem 2rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--cl-text-dim);
+  letter-spacing: 0.06em;
+  margin-top: 4rem;
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .main { padding: 2.5rem 1.25rem 2rem; }
+  .cards { grid-template-columns: 1fr; }
+}

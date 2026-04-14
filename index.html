@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/home.css" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-SDKL7P94LV"></script>
   <script>
@@ -43,84 +43,51 @@
 
   <main class="main">
 
-    <!-- Controls Panel -->
-    <section class="panel panel--controls" id="controls-panel">
-      <div class="panel-label">Set your parameters</div>
+    <div class="intro">
+      <p class="intro-label">Choose a generator</p>
+      <h1 class="intro-heading">What kind of loop<br>do you want to build?</h1>
+      <p class="intro-body">Each generator lets you construct a cycle with different rules. Pick one to get started.</p>
+    </div>
 
-      <div class="field-group">
-        <label class="field-label" for="multiplier">
-          Choose your multiplier
-          <span class="field-hint">Any non-zero integer</span>
-        </label>
-        <div class="multiplier-row">
-          <button class="stepper-btn" id="decrement" aria-label="Decrease">−</button>
-          <input type="number" id="multiplier" value="3" step="1" autocomplete="off" />
-          <button class="stepper-btn" id="increment" aria-label="Increase">+</button>
+    <div class="cards">
+
+      <a href="/collatz/" class="card card--collatz">
+        <div class="card-formula">
+          <span class="cf-a">A</span><span class="cf-x">x</span><span class="cf-op"> + </span><span class="cf-b">b</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tag">Available</div>
+          <h2 class="card-title">Collatz</h2>
+          <p class="card-desc">The classic generalized Collatz construction. Choose a multiplier and define how many even steps sit between each odd operation. The starting number and offset are derived automatically.</p>
+          <div class="card-cta">Open generator <span class="card-arrow">→</span></div>
+        </div>
+      </a>
+
+      <a href="/freestyle/" class="card card--freestyle">
+        <div class="card-formula">
+          <span class="cf-a">f</span><span class="cf-op">(</span><span class="cf-x">x</span><span class="cf-op">)</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tag">Available</div>
+          <h2 class="card-title">Freestyle</h2>
+          <p class="card-desc">Define your own rules for odd and even numbers. Mix operations, chain conditions, and construct loops that don't follow the standard Collatz form.</p>
+          <div class="card-cta">Open generator <span class="card-arrow">→</span></div>
+        </div>
+      </a>
+
+      <div class="card card--irrational card--soon">
+        <div class="card-formula">
+          <span class="cf-a">α</span><span class="cf-x">x</span><span class="cf-op"> + </span><span class="cf-b">β</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tag card-tag--soon">Coming soon</div>
+          <h2 class="card-title">Irrational</h2>
+          <p class="card-desc">Extend the construction into irrational territory. Work with non-integer multipliers and offsets to explore cycles that live outside the standard integer lattice.</p>
+          <div class="card-cta card-cta--disabled">Coming soon</div>
         </div>
       </div>
 
-      <div class="field-group">
-        <label class="field-label">
-          Specify your loop's behaviour
-          <span class="field-hint">Number of steps between each odd number</span>
-        </label>
-        <div class="add-row">
-          <input type="number" id="new-val" placeholder="Integer ≥ 0" min="0" step="1" autocomplete="off" />
-          <button class="btn-add" id="add-btn">Add</button>
-        </div>
-        <div class="sequence-tags-scroll">
-          <div class="sequence-tags" id="sequence-tags"></div>
-        </div>
-        <div class="error-msg" id="error-msg"></div>
-      </div>
-
-      <div class="field-group field-group--checkbox">
-        <label class="checkbox-label" for="reduce-checkbox">
-          <span class="checkbox-wrap">
-            <input type="checkbox" id="reduce-checkbox" checked />
-            <span class="checkbox-custom"></span>
-          </span>
-          <span class="checkbox-text">
-            Reduce to smallest terms
-          </span>
-        </label>
-      </div>
-
-      <button class="btn-compute" id="compute-btn">
-        Calculate
-      </button>
-    </section>
-
-    <!-- Results Panel -->
-    <section class="panel panel--results" id="results-panel" aria-live="polite">
-
-      <div class="results-empty" id="results-empty">
-        <div class="empty-formula">
-          <span class="empty-formula__a" id="empty-A">3</span><span class="empty-formula__x">x</span><span class="empty-formula__op"> + </span><span class="empty-formula__b" id="empty-B">1</span>
-        </div>
-      </div>
-
-      <div class="results-content" id="results-content" hidden>
-
-        <!-- Cycle summary banner -->
-        <div class="cycle-summary" id="cycle-summary"></div>
-
-        <div class="detail-table-wrap" style="margin-top: 1.5rem;">
-          <table class="detail-table" id="detail-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Operation</th>
-                <th>Value</th>
-                <th>Digits</th>
-              </tr>
-            </thead>
-            <tbody id="detail-tbody"></tbody>
-          </table>
-        </div>
-
-      </div>
-    </section>
+    </div>
 
   </main>
 
@@ -128,15 +95,21 @@
     <span>Collatz Loops</span>
   </footer>
 
-  <!-- Shared tooltip -->
-  <div class="num-tooltip" id="num-tooltip">
-    <div class="num-tooltip__header">
-      <div class="num-tooltip__label"></div>
-      <button class="num-tooltip__close" aria-label="Close">✕</button>
-    </div>
-    <div class="num-tooltip__full"></div>
-  </div>
+  <script>
+    // Theme toggle
+    const themeBtns = document.querySelectorAll('.theme-btn');
+    const savedTheme = localStorage.getItem('cl-theme') || 'dark';
+    document.documentElement.dataset.theme = savedTheme;
+    themeBtns.forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.theme === savedTheme);
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.theme;
+        document.documentElement.dataset.theme = t;
+        localStorage.setItem('cl-theme', t);
+        themeBtns.forEach(b => b.classList.toggle('active', b.dataset.theme === t));
+      });
+    });
+  </script>
 
-  <script src="main.js"></script>
 </body>
 </html>

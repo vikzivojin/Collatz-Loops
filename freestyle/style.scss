@@ -61,6 +61,22 @@ body {
   letter-spacing: -0.01em;
   line-height: 1;
   flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+
+  &-home {
+    color: var(--cl-text-dim);
+    text-decoration: none;
+    transition: color 0.15s;
+    font-style: italic;
+    &:hover { color: var(--cl-amber); }
+  }
+
+  &-sep {
+    color: var(--cl-text-dim);
+    font-size: 0.7em;
+  }
 
   &-main { color: var(--cl-text); }
   &-accent {
@@ -836,4 +852,37 @@ input[type="checkbox"]:checked + .checkbox-custom {
   @for $i from 1 through 6 {
     &:nth-child(#{$i}) { animation-delay: #{($i - 1) * 0.04}s; }
   }
+}
+
+// ─── Freestyle-specific: step add row ────────────────────────────────────────
+
+.freestyle-add-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.add-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  &__label {
+    font-family: $font-mono;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cl-text-dim);
+  }
+
+  input { width: 100%; }
+}
+
+// ─── Freestyle step tags ──────────────────────────────────────────────────────
+
+.seq-tag {
+  &__mul { color: var(--cl-teal); }
+  &__div { color: var(--cl-amber); }
+  &__sep { color: var(--cl-text-dim); margin: 0 4px; }
 }

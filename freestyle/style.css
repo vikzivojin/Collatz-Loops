@@ -100,6 +100,22 @@ body {
   letter-spacing: -0.01em;
   line-height: 1;
   flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+}
+.wordmark-home {
+  color: var(--cl-text-dim);
+  text-decoration: none;
+  transition: color 0.15s;
+  font-style: italic;
+}
+.wordmark-home:hover {
+  color: var(--cl-amber);
+}
+.wordmark-sep {
+  color: var(--cl-text-dim);
+  font-size: 0.7em;
 }
 .wordmark-main {
   color: var(--cl-text);
@@ -945,4 +961,38 @@ input[type=checkbox]:checked + .checkbox-custom::after {
 }
 .metric-card:nth-child(6) {
   animation-delay: 0.2s;
+}
+
+.freestyle-add-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.add-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.add-pair__label {
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cl-text-dim);
+}
+.add-pair input {
+  width: 100%;
+}
+
+.seq-tag__mul {
+  color: var(--cl-teal);
+}
+.seq-tag__div {
+  color: var(--cl-amber);
+}
+.seq-tag__sep {
+  color: var(--cl-text-dim);
+  margin: 0 4px;
 }
