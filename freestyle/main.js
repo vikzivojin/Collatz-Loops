@@ -287,9 +287,9 @@ function renderSummary({ A, b, start }) {
     ? `data-full="${escapeAttr(fmtFull(start))}" data-label="start · ${digitCount(start)} digits"` : '';
 
   el.innerHTML = `
-    <div class="summary-title">The Collatz algorithm for your loop is:</div>
+    <div class="summary-title">The algorithm for your loop is:</div>
     <ul class="summary-rules">
-      <li>Multiply by <span class="summary-val">${A}</span> and add <span class="summary-val summary-val-b ${bFmt.isLong ? 'is-long' : ''}" ${bAttr}>${escapeHtml(bFmt.text)}</span> when the number is odd</li>
+      <li>Multiply by <span class="summary-val">${A}</span> and add <span class="summary-val summary-val-b ${bFmt.isLong ? 'is-long' : ''}" ${bAttr}>${escapeHtml(bFmt.text)}</span></li>
       <li>Then apply the multiply and divide step for that iteration</li>
       <li>The cycle starts at <span class="summary-val summary-val-start ${startFmt.isLong ? 'is-long' : ''}" ${startAttr}>${escapeHtml(startFmt.text)}</span></li>
     </ul>
