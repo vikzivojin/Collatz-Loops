@@ -918,18 +918,39 @@ input[type="checkbox"]:checked + .checkbox-custom {
   &__sep { color: var(--cl-text-dim); margin: 0 4px; }
 }
 
+// ─── Multiplier hint colours (irrational page only) ──────────────────────────
+
+.field-hint .hint-x,
+.multiplier-inline__label.hint-x { color: var(--cl-amber); font-style: normal; }
+
+.field-hint .hint-y,
+.multiplier-inline__label.hint-y { color: var(--cl-teal); font-style: normal; }
+
+.field-hint .hint-sqrt,
+.multiplier-inline__label.hint-sqrt { color: var(--cl-purple); font-style: normal; }
+
+.field-hint--multiplier {
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
 // ─── Multiplier inline row ────────────────────────────────────────────────────
 
 .multiplier-inline {
   display: flex;
+  flex-direction: row;
   align-items: flex-end;
-  gap: 6px;
+  gap: 8px;
 
   &__part {
     display: flex;
     flex-direction: column;
     gap: 4px;
     flex: 1;
+    min-width: 0;
+
+    // Override the global width:100% on inputs so flex sizing works
+    input[type="number"] { width: 100%; min-width: 0; }
   }
 
   &__label {
@@ -937,15 +958,7 @@ input[type="checkbox"]:checked + .checkbox-custom {
     font-size: 0.6rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--cl-text-dim);
-  }
-
-  &__op {
-    font-family: $font-mono;
-    font-size: 0.9rem;
-    color: var(--cl-text-dim);
-    padding-bottom: 0.55rem;
-    flex-shrink: 0;
+    display: block;
   }
 }
 
@@ -957,27 +970,25 @@ input[type="checkbox"]:checked + .checkbox-custom {
     font-size: 0.75rem;
     color: var(--cl-text);
 
-    .pair-u   { color: var(--cl-text); }
-    .pair-op  { color: var(--cl-text-dim); }
-    .pair-v   { color: var(--cl-teal); }
-    .pair-sqrt { color: var(--cl-teal); }
+    .pair-u    { color: var(--cl-text); }
+    .pair-op   { color: var(--cl-text-dim); }
+    .pair-v    { color: var(--cl-text); }
+    .pair-sqrt { color: var(--cl-text); }
 
     &[data-full] { @include hoverable-number; }
   }
 
   tr.row--start .td-val-pair .pair-u,
+  tr.row--start .td-val-pair .pair-op,
   tr.row--start .td-val-pair .pair-v,
   tr.row--start .td-val-pair .pair-sqrt,
   tr.row--end   .td-val-pair .pair-u,
+  tr.row--end   .td-val-pair .pair-op,
   tr.row--end   .td-val-pair .pair-v,
   tr.row--end   .td-val-pair .pair-sqrt { color: var(--cl-purple); }
 
-  tr.row--start .td-val-pair .pair-op,
-  tr.row--end   .td-val-pair .pair-op   { color: var(--cl-purple); }
-
   tr.row--odd-input .td-val-pair .pair-u,
+  tr.row--odd-input .td-val-pair .pair-op,
   tr.row--odd-input .td-val-pair .pair-v,
   tr.row--odd-input .td-val-pair .pair-sqrt { color: var(--cl-amber); }
-
-  tr.row--odd-input .td-val-pair .pair-op { color: var(--cl-amber); }
 }

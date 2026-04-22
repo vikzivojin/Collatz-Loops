@@ -996,3 +996,126 @@ input[type=checkbox]:checked + .checkbox-custom::after {
   color: var(--cl-text-dim);
   margin: 0 4px;
 }
+
+.freestyle-add-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.add-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.add-pair__label {
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cl-text-dim);
+}
+.add-pair input {
+  width: 100%;
+}
+
+.seq-tag__mul {
+  color: var(--cl-teal);
+}
+.seq-tag__div {
+  color: var(--cl-amber);
+}
+.seq-tag__sep {
+  color: var(--cl-text-dim);
+  margin: 0 4px;
+}
+
+.field-hint .hint-x,
+.multiplier-inline__label.hint-x {
+  color: var(--cl-amber);
+  font-style: normal;
+}
+
+.field-hint .hint-y,
+.multiplier-inline__label.hint-y {
+  color: var(--cl-teal);
+  font-style: normal;
+}
+
+.field-hint .hint-sqrt,
+.multiplier-inline__label.hint-sqrt {
+  color: var(--cl-purple);
+  font-style: normal;
+}
+
+.field-hint--multiplier {
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.multiplier-inline {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 8px;
+}
+.multiplier-inline__part {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+.multiplier-inline__part input[type=number] {
+  width: 100%;
+  min-width: 0;
+}
+.multiplier-inline__label {
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: block;
+}
+
+.detail-table .td-val-pair {
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 0.75rem;
+  color: var(--cl-text);
+}
+.detail-table .td-val-pair .pair-u {
+  color: var(--cl-text);
+}
+.detail-table .td-val-pair .pair-op {
+  color: var(--cl-text-dim);
+}
+.detail-table .td-val-pair .pair-v {
+  color: var(--cl-text);
+}
+.detail-table .td-val-pair .pair-sqrt {
+  color: var(--cl-text);
+}
+.detail-table .td-val-pair[data-full] {
+  cursor: help;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+  text-decoration-color: var(--cl-text-dim);
+}
+.detail-table tr.row--start .td-val-pair .pair-u,
+.detail-table tr.row--start .td-val-pair .pair-op,
+.detail-table tr.row--start .td-val-pair .pair-v,
+.detail-table tr.row--start .td-val-pair .pair-sqrt,
+.detail-table tr.row--end .td-val-pair .pair-u,
+.detail-table tr.row--end .td-val-pair .pair-op,
+.detail-table tr.row--end .td-val-pair .pair-v,
+.detail-table tr.row--end .td-val-pair .pair-sqrt {
+  color: var(--cl-purple);
+}
+.detail-table tr.row--odd-input .td-val-pair .pair-u,
+.detail-table tr.row--odd-input .td-val-pair .pair-op,
+.detail-table tr.row--odd-input .td-val-pair .pair-v,
+.detail-table tr.row--odd-input .td-val-pair .pair-sqrt {
+  color: var(--cl-amber);
+}

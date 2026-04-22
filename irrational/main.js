@@ -87,7 +87,7 @@ function fmtShort(n, maxLen = 16) {
 function fmtSummaryN(n, maxLen = 12) {
   const s = n.toString();
   if (s.length <= maxLen) return { text: s, isLong: false };
-  return { text: fmtShort(n, maxLen) + ` [${digitCount(n)}d]`, isLong: true };
+  return { text: fmtShort(n, maxLen), isLong: true };
 }
 
 // Format a pair for display: "u + v√w" or "u − v√w" etc.
@@ -179,7 +179,7 @@ function computeIrrational(U, V, W, steps, reduce) {
 
   const bDisplayU = fmtShort(b.u, 8);
   const bDisplayV = fmtShort(b.v, 8);
-  const bDisplay = `${bDisplayU} + ${bDisplayV}√${W}`;
+  const bDisplay = `${bDisplayU} + ${bDisplayV}${sqrtLabel(W)}`;
 
   const cycleSteps = buildCycle(A, bigW, b, start, steps, bDisplay, W);
 
@@ -210,7 +210,7 @@ function computeIrrational(U, V, W, steps, reduce) {
       gcdUsed = g;
       const newBDisplayU = fmtShort(newB.u, 8);
       const newBDisplayV = fmtShort(newB.v, 8);
-      const newBDisplay = `${newBDisplayU} + ${newBDisplayV}√${W}`;
+      const newBDisplay = `${newBDisplayU} + ${newBDisplayV}${sqrtLabel(W)}`;
       return {
         start, b: newB, A, W, n, M, D, gcdUsed, steps,
         cycleSteps: buildCycle(A, bigW, newB, start, steps, newBDisplay, W),
@@ -225,12 +225,18 @@ function buildCycle(A, bigW, b, start, steps, bDisplay, W) {
   const cycle = [];
   let cur = { ...start };
 
+  // Build A display string
+  const aVSign = A.v < 0n ? ' − ' : ' + ';
+  const aVAbs = bigAbs(A.v);
+  const aDisplay = `${A.u}${aVSign}${aVAbs}${sqrtLabel(W)}`;
+  const opLabel = `× (${aDisplay}) + (${bDisplay})`;
+
   for (let i = 0; i < steps.length; i++) {
     const s = steps[i];
 
     // Ax + b
     const afterAxB = pairAdd(pairMul(A, cur, bigW), b);
-    cycle.push({ pair: afterAxB, type: 'ax+b', op: `× A + b` });
+    cycle.push({ pair: afterAxB, type: 'ax+b', op: opLabel });
 
     // multiply by plain integer
     const afterMul = pairScale(afterAxB, BigInt(s.mul));
@@ -336,12 +342,20 @@ function renderTags() {
   });
 }
 
+// ─── Helper: format the √z part, using i notation when z is negative ─────────
+
+function sqrtLabel(W) {
+  if (W < 0) return `√${-W}i`;
+  return `√${W}`;
+}
+
 // ─── Helper: render a pair as coloured HTML spans ────────────────────────────
 
 function pairToHtml(uFmt, vFmt, W, uAttr, vAttr, uClass, vClass) {
   const vSign = vFmt.text.startsWith('-') ? ' − ' : ' + ';
   const vAbs = vFmt.text.startsWith('-') ? vFmt.text.slice(1) : vFmt.text;
-  return `<span class="${uClass} ${uFmt.isLong ? 'is-long' : ''}" ${uAttr}>${escapeHtml(uFmt.text)}</span>${escapeHtml(vSign)}<span class="${vClass} ${vFmt.isLong ? 'is-long' : ''}" ${vAttr}>${escapeHtml(vAbs)}</span><span class="${vClass}">√${W}</span>`;
+  const sqrt = sqrtLabel(W);
+  return `<span class="${uClass} ${uFmt.isLong ? 'is-long' : ''}" ${uAttr}>${escapeHtml(uFmt.text)}</span>${escapeHtml(vSign)}<span class="${vClass} ${vFmt.isLong ? 'is-long' : ''}" ${vAttr}>${escapeHtml(vAbs)}</span><span class="${vClass}">${sqrt}</span>`;
 }
 
 // ─── Summary banner ───────────────────────────────────────────────────────────
@@ -349,10 +363,11 @@ function pairToHtml(uFmt, vFmt, W, uAttr, vAttr, uClass, vClass) {
 function renderSummary({ A, W, b, start }) {
   const el = qs('#cycle-summary');
 
-  // Format A display: x + y√z, all in amber
+  // Format A display: x + y√z (or √|z|i if z negative), all in amber
   const aVSign = A.v < 0n ? ' − ' : ' + ';
   const aVAbs = bigAbs(A.v);
-  const aStr = `<span class="summary-val">${escapeHtml(A.u.toString())}${aVSign}${aVAbs}√${W}</span>`;
+  const sqrt = sqrtLabel(W);
+  const aStr = `<span class="summary-val">${escapeHtml(A.u.toString())}${aVSign}${aVAbs}${sqrt}</span>`;
 
   const buFmt = fmtSummaryN(b.u, 10);
   const bvFmt = fmtSummaryN(b.v, 10);
@@ -395,11 +410,12 @@ function renderDetailTable(cycleSteps, start, W) {
     const vAbsDisplay = vAbsLong ? vAbsFull.slice(0,8) + '…' + vAbsFull.slice(-5) : vAbsFull;
 
     const sign = pair.v < 0n ? ' − ' : ' + ';
+    const sqrt = sqrtLabel(W);
 
     const uAttr = uLong ? `data-full="${escapeAttr(uFull)}" data-label="x · ${digitCount(pair.u)} digits"` : '';
     const vAttr = vAbsLong ? `data-full="${escapeAttr(vAbsFull)}" data-label="y · ${digitCount(vAbs)} digits"` : '';
 
-    return `<span class="pair-u" ${uAttr}>${escapeHtml(uDisplay)}</span><span class="pair-op">${sign}</span><span class="pair-v" ${vAttr}>${escapeHtml(vAbsDisplay)}</span><span class="pair-sqrt">√${W}</span>`;
+    return `<span class="pair-u" ${uAttr}>${escapeHtml(uDisplay)}</span><span class="pair-op">${sign}</span><span class="pair-v" ${vAttr}>${escapeHtml(vAbsDisplay)}</span><span class="pair-sqrt">${sqrt}</span>`;
   }
 
   function makeRow(idx, rowClass, opClass, opLabel, pair) {
@@ -512,6 +528,7 @@ function compute() {
   if (isNaN(U) || isNaN(V)) { showError('x and y must be integers.'); return; }
   if (isNaN(W))             { showError('z must be an integer.'); return; }
   if (U === 0 && V === 0)   { showError('Multiplier cannot be zero (both x and y are 0).'); return; }
+  if (U === 0 && W === 0)   { showError('Multiplier cannot be zero (x is 0 and z is 0 makes y√z = 0).'); return; }
   if (steps.length === 0)   { showError('Add at least one step.'); return; }
 
   const reduce = qs('#reduce-checkbox').checked;
@@ -532,10 +549,10 @@ function compute() {
   if (emptyA) {
     const vSign = V < 0 ? ' − ' : ' + ';
     const vAbs = Math.abs(V);
-    emptyA.textContent = `${U}${vSign}${vAbs}√${W}`;
+    emptyA.textContent = `${U}${vSign}${vAbs}${sqrtLabel(W)}`;
   }
   if (emptyB) {
-    const bStr = `${fmtShort(b.u, 6)} + ${fmtShort(b.v, 6)}√${W}`;
+    const bStr = `${fmtShort(b.u, 6)} + ${fmtShort(b.v, 6)}${sqrtLabel(W)}`;
     emptyB.textContent = bStr;
     delete emptyB.dataset.full;
     emptyB.classList.remove('is-long');

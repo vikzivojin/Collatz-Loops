@@ -50,7 +50,7 @@ function fmtSummary(n, maxLen = 12) {
   const s = n.toString();
   if (s.length <= maxLen) return { text: s, isLong: false };
   const short = fmtShort(n, maxLen);
-  return { text: short + ` [${digitCount(n)}d]`, isLong: true };
+  return { text: short, isLong: true };
 }
 
 // ─── Cumulative sum ──────────────────────────────────────────────────────────

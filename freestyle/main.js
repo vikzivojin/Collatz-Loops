@@ -41,7 +41,7 @@ function fmtShort(n, maxLen = 16) {
 function fmtSummary(n, maxLen = 12) {
   const s = n.toString();
   if (s.length <= maxLen) return { text: s, isLong: false };
-  return { text: fmtShort(n, maxLen) + ` [${digitCount(n)}d]`, isLong: true };
+  return { text: fmtShort(n, maxLen), isLong: true };
 }
 
 // ─── Core computation ─────────────────────────────────────────────────────────
