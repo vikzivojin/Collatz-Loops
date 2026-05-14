@@ -183,8 +183,6 @@ function computeIrrational(U, V, W, steps, reduce) {
 
   const cycleSteps = buildCycle(A, bigW, b, start, steps, bDisplay, W);
 
-  // GCD reduction — find largest scalar g that divides all u and v in odd inputs + b
-  let gcdUsed = 1n;
   if (reduce) {
     const oddInputs = [start, ...cycleSteps
       .filter(s => s.type === 'div')
@@ -192,33 +190,137 @@ function computeIrrational(U, V, W, steps, reduce) {
       .map(s => s.pair)
     ];
 
+    const pairNorm = p => p.u * p.u - p.v * p.v * bigW;
+
+    let pairDivisor = null;
+
+    // Step 1: try start itself first
+    if (start.u !== 0n || start.v !== 0n) {
+      if (pairDividesAll(start, oddInputs, bigW) && pairDividesPair(start, b, bigW)) {
+        pairDivisor = start;
+      }
+    }
+
+    // Step 2: norm-GCD search (includes units with norm ±1)
+    if (!pairDivisor) {
+      const normsToCheck = [...oddInputs, b].map(p => bigAbs(pairNorm(p))).filter(n => n > 0n);
+      let normGcd = normsToCheck.length > 0 ? normsToCheck[0] : 0n;
+      for (const nn of normsToCheck) normGcd = bigGcd(normGcd, nn);
+
+      const divisors = normGcd > 0n ? getSmallDivisors(normGcd, 10000n) : [1n];
+      if (!divisors.includes(1n)) divisors.unshift(1n);
+
+      outer:
+      for (const N of divisors) {
+        for (const signedN of [N, -N]) {
+          const candidates = pairsWithNorm(signedN, bigW);
+          for (const cand of candidates) {
+            if (cand.v === 0n) continue;
+            if (pairDividesAll(cand, oddInputs, bigW) && pairDividesPair(cand, b, bigW)) {
+              pairDivisor = cand;
+              break outer;
+            }
+          }
+        }
+      }
+    }
+
+    if (pairDivisor) {
+      start = pairDivByPair(start, pairDivisor, bigW);
+      const newB = pairDivByPair(b, pairDivisor, bigW);
+      const newBDisplayU = fmtShort(newB.u, 8);
+      const newBDisplayV = fmtShort(newB.v, 8);
+      const newBDisplay = `${newBDisplayU} + ${newBDisplayV}${sqrtLabel(W)}`;
+      return {
+        start, b: newB, A, W, n, M, D, gcdUsed: pairDivisor, steps,
+        cycleSteps: buildCycle(A, bigW, newB, start, steps, newBDisplay, W),
+      };
+    }
+
+    // Fall back to integer scalar GCD
     let g = 0n;
     for (const p of oddInputs) {
       const pg = bigGcd(bigAbs(p.u), bigAbs(p.v));
       g = g === 0n ? pg : bigGcd(g, pg);
       if (g === 1n) break;
     }
-    // also check b
-    if (g > 1n) {
-      const bg = bigGcd(bigAbs(b.u), bigAbs(b.v));
-      g = bigGcd(g, bg);
-    }
+    if (g > 1n) g = bigGcd(g, bigGcd(bigAbs(b.u), bigAbs(b.v)));
 
     if (g > 1n) {
       start = { u: start.u / g, v: start.v / g };
       const newB = { u: b.u / g, v: b.v / g };
-      gcdUsed = g;
       const newBDisplayU = fmtShort(newB.u, 8);
       const newBDisplayV = fmtShort(newB.v, 8);
       const newBDisplay = `${newBDisplayU} + ${newBDisplayV}${sqrtLabel(W)}`;
       return {
-        start, b: newB, A, W, n, M, D, gcdUsed, steps,
+        start, b: newB, A, W, n, M, D, gcdUsed: g, steps,
         cycleSteps: buildCycle(A, bigW, newB, start, steps, newBDisplay, W),
       };
     }
   }
 
-  return { start, b, A, W, n, M, D, gcdUsed, steps, cycleSteps };
+  return { start, b, A, W, n, M, D, gcdUsed: null, steps, cycleSteps };
+}
+
+// ─── Pair GCD helpers (shared) ────────────────────────────────────────────────
+
+function pairDivByPairOrNull(a, d, w) {
+  const N = d.u * d.u - d.v * d.v * w;
+  if (N === 0n) return null;
+  const ru = a.u * d.u - a.v * d.v * w;
+  const rv = a.v * d.u - a.u * d.v;
+  if (ru % N !== 0n || rv % N !== 0n) return null;
+  return { u: ru / N, v: rv / N };
+}
+
+function pairDivByPair(a, d, w) {
+  const r = pairDivByPairOrNull(a, d, w);
+  if (!r) throw new Error('Pair division not exact');
+  return r;
+}
+
+function pairDividesPair(d, a, w) { return pairDivByPairOrNull(a, d, w) !== null; }
+function pairDividesAll(d, pairs, w) { return pairs.every(p => pairDividesPair(d, p, w)); }
+
+function getSmallDivisors(n, bound) {
+  const divs = [];
+  const absN = bigAbs(n);
+  const lim  = absN < bound ? absN : bound;
+  for (let i = 1n; i * i <= lim; i++) {
+    if (absN % i === 0n) {
+      divs.push(i);
+      if (i !== absN / i) divs.push(absN / i);
+    }
+  }
+  divs.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  return divs;
+}
+
+function pairsWithNorm(N, w) {
+  const results = [];
+  const MAX_Y = 1000n;
+  for (let y = 0n; y <= MAX_Y; y++) {
+    const target = N + y * y * w;
+    if (target < 0n) { if (y === 0n && w >= 0n) break; continue; }
+    const x = bigSqrt(target);
+    if (x * x === target) {
+      if (y === 0n) {
+        if (x > 0n) { results.push({ u: x, v: 0n }); results.push({ u: -x, v: 0n }); }
+      } else {
+        results.push({ u: x, v: y }); results.push({ u: x, v: -y });
+        if (x > 0n) { results.push({ u: -x, v: y }); results.push({ u: -x, v: -y }); }
+      }
+    }
+  }
+  return results;
+}
+
+function bigSqrt(n) {
+  if (n < 0n) return -1n;
+  if (n === 0n) return 0n;
+  let x = BigInt(Math.floor(Math.sqrt(Number(n))));
+  while (true) { const x1 = (x + n / x) >> 1n; if (x1 >= x) break; x = x1; }
+  return x;
 }
 
 function buildCycle(A, bigW, b, start, steps, bDisplay, W) {

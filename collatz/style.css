@@ -962,3 +962,29 @@ input[type=checkbox]:checked + .checkbox-custom::after {
 .metric-card:nth-child(6) {
   animation-delay: 0.2s;
 }
+
+.home-btn {
+  background: transparent;
+  border: 1px solid var(--cl-border-mid);
+  border-radius: 4px;
+  color: var(--cl-text-dim);
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  padding: 5px 10px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+  display: inline-block;
+}
+.home-btn:hover {
+  color: var(--cl-amber);
+  border-color: var(--cl-amber-dim);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}

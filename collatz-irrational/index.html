@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collatz - Irrational &amp; Complex Multiplier — Collatz Loops</title>
+  <meta name="description" content="The generalized Collatz construction with an irrational or complex multiplier of the form x + y√z." />
+  <meta property="og:title" content="Collatz - Irrational &amp; Complex Multiplier — Collatz Loops" />
+  <meta property="og:description" content="The generalized Collatz construction with an irrational or complex multiplier of the form x + y√z." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Collatz - Irrational &amp; Complex Multiplier — Collatz Loops" />
+  <meta name="twitter:description" content="The generalized Collatz construction with an irrational or complex multiplier of the form x + y√z." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/collatz-irrational/style.css" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SDKL7P94LV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SDKL7P94LV');
+  </script>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="wordmark">
+        <a href="/" class="wordmark-home">Collatz Loops</a>
+        <span class="wordmark-sep">/</span>
+        <span class="wordmark-main">Collatz — Irrational &amp; Complex</span>
+      </div>
+        <div class="header-actions">
+        <a href="/" class="home-btn">Home</a>
+        <div class="theme-toggle" role="group" aria-label="Theme">
+          <button class="theme-btn active" data-theme="dark">Dark</button>
+          <button class="theme-btn" data-theme="light">Light</button>
+        
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Controls Panel -->
+    <section class="panel panel--controls" id="controls-panel">
+      <div class="panel-label">Set your parameters</div>
+
+      <div class="field-group">
+        <label class="field-label">
+          Choose your multiplier
+          <span class="field-hint field-hint--multiplier"><span class="hint-x">x</span> + <span class="hint-y">y</span><span class="hint-sqrt">√z</span></span>
+        </label>
+        <div class="multiplier-inline">
+          <div class="multiplier-inline__part">
+            <span class="multiplier-inline__label hint-x">x</span>
+            <input type="number" id="mul-u" value="3" step="1" autocomplete="off" />
+          </div>
+          <div class="multiplier-inline__part">
+            <span class="multiplier-inline__label hint-y">y</span>
+            <input type="number" id="mul-v" value="5" step="1" autocomplete="off" />
+          </div>
+          <div class="multiplier-inline__part">
+            <span class="multiplier-inline__label hint-sqrt">z</span>
+            <input type="number" id="mul-w" value="2" step="1" autocomplete="off" />
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">
+          Specify your loop's behaviour
+          <span class="field-hint">Number of ÷2 steps between each odd operation</span>
+        </label>
+        <div class="add-row">
+          <input type="number" id="new-val" placeholder="Integer ≥ 0" min="0" step="1" autocomplete="off" />
+          <button class="btn-add" id="add-btn">Add</button>
+        </div>
+        <div class="sequence-tags-scroll">
+          <div class="sequence-tags" id="sequence-tags"></div>
+        </div>
+        <div class="error-msg" id="error-msg"></div>
+      </div>
+
+      <div class="field-group field-group--checkbox">
+        <label class="checkbox-label" for="reduce-checkbox">
+          <span class="checkbox-wrap">
+            <input type="checkbox" id="reduce-checkbox" checked />
+            <span class="checkbox-custom"></span>
+          </span>
+          <span class="checkbox-text">
+            Reduce to smallest terms
+          </span>
+        </label>
+      </div>
+
+      <button class="btn-compute" id="compute-btn">
+        Calculate
+      </button>
+    </section>
+
+    <!-- Results Panel -->
+    <section class="panel panel--results" id="results-panel" aria-live="polite">
+
+      <div class="results-empty" id="results-empty">
+        <div class="empty-formula">
+          <span class="empty-formula__a" id="empty-A">3 + 5√2</span><span class="empty-formula__x">x</span><span class="empty-formula__op"> + </span><span class="empty-formula__b" id="empty-B">b</span>
+        </div>
+      </div>
+
+      <div class="results-content" id="results-content" hidden>
+
+        <div class="cycle-summary" id="cycle-summary"></div>
+
+        <div class="detail-table-wrap" style="margin-top: 1.5rem;">
+          <table class="detail-table" id="detail-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Operation</th>
+                <th>Value</th>
+                <th>Digits</th>
+              </tr>
+            </thead>
+            <tbody id="detail-tbody"></tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>Collatz Loops</span>
+  </footer>
+
+  <div class="num-tooltip" id="num-tooltip">
+    <div class="num-tooltip__header">
+      <div class="num-tooltip__label"></div>
+      <button class="num-tooltip__close" aria-label="Close">✕</button>
+    </div>
+    <div class="num-tooltip__full"></div>
+  </div>
+
+  <script src="/collatz-irrational/main.js"></script>
+</body>
+</html>

@@ -963,36 +963,28 @@ input[type=checkbox]:checked + .checkbox-custom::after {
   animation-delay: 0.2s;
 }
 
-.freestyle-add-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  gap: 8px;
-  align-items: end;
-}
-
-.add-pair {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.add-pair__label {
+.home-btn {
+  background: transparent;
+  border: 1px solid var(--cl-border-mid);
+  border-radius: 4px;
+  color: var(--cl-text-dim);
   font-family: "DM Mono", "Courier New", monospace;
   font-size: 0.6rem;
   letter-spacing: 0.08em;
+  padding: 5px 10px;
+  text-decoration: none;
   text-transform: uppercase;
-  color: var(--cl-text-dim);
+  transition: color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+  display: inline-block;
 }
-.add-pair input {
-  width: 100%;
+.home-btn:hover {
+  color: var(--cl-amber);
+  border-color: var(--cl-amber-dim);
 }
 
-.seq-tag__mul {
-  color: var(--cl-teal);
-}
-.seq-tag__div {
-  color: var(--cl-amber);
-}
-.seq-tag__sep {
-  color: var(--cl-text-dim);
-  margin: 0 4px;
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
 }

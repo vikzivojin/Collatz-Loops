@@ -34,69 +34,119 @@
         <span class="wordmark-main">Collatz</span>
         <span class="wordmark-accent">Loops</span>
       </div>
-      <div class="theme-toggle" role="group" aria-label="Theme">
-        <button class="theme-btn active" data-theme="dark">Dark</button>
-        <button class="theme-btn" data-theme="light">Light</button>
+      <div class="header-actions">
+        <button class="how-btn" id="how-btn">How it works</button>
+        <div class="theme-toggle" role="group" aria-label="Theme">
+          <button class="theme-btn active" data-theme="dark">Dark</button>
+          <button class="theme-btn" data-theme="light">Light</button>
+        </div>
       </div>
     </div>
   </header>
 
   <main class="main">
 
-    <div class="intro">
-      <p class="intro-label">Choose a generator</p>
-      <h1 class="intro-heading">What kind of loop<br>do you want to build?</h1>
-      <p class="intro-body">Each generator lets you construct a cycle with different rules. Pick one to get started.</p>
+    <div class="hero">
+      <div class="hero-bg">
+        <svg class="hero-svg" viewBox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Cycle nodes -->
+          <circle cx="310" cy="110" r="60" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.18"/>
+          <circle cx="310" cy="110" r="100" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.1"/>
+          <!-- Orbit dots and connecting lines -->
+          <g opacity="0.22">
+            <line x1="310" y1="50" x2="460" y2="110" stroke="currentColor" stroke-width="0.5"/>
+            <line x1="460" y1="110" x2="370" y2="190" stroke="currentColor" stroke-width="0.5"/>
+            <line x1="370" y1="190" x2="210" y2="170" stroke="currentColor" stroke-width="0.5"/>
+            <line x1="210" y1="170" x2="160" y2="85" stroke="currentColor" stroke-width="0.5"/>
+            <line x1="160" y1="85" x2="310" y2="50" stroke="currentColor" stroke-width="0.5"/>
+          </g>
+          <!-- Node dots -->
+          <circle cx="310" cy="50" r="3" fill="#e8a020" opacity="0.7"/>
+          <circle cx="460" cy="110" r="3" fill="#e8a020" opacity="0.5"/>
+          <circle cx="370" cy="190" r="3" fill="#e8a020" opacity="0.5"/>
+          <circle cx="210" cy="170" r="3" fill="#e8a020" opacity="0.5"/>
+          <circle cx="160" cy="85" r="3" fill="#e8a020" opacity="0.5"/>
+          <!-- Node labels -->
+          <text x="310" y="38" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="currentColor" opacity="0.35">Ax+b</text>
+          <text x="476" y="114" text-anchor="start" font-family="DM Mono, monospace" font-size="9" fill="currentColor" opacity="0.3">÷2</text>
+          <text x="374" y="205" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="currentColor" opacity="0.3">÷2</text>
+          <text x="188" y="185" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="currentColor" opacity="0.3">Ax+b</text>
+          <text x="142" y="82" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="currentColor" opacity="0.3">÷2</text>
+          <!-- Formula fragments -->
+          <text x="68" y="48" font-family="DM Mono, monospace" font-size="10" fill="currentColor" opacity="0.12">x² − y²z = N</text>
+          <text x="430" y="52" font-family="DM Mono, monospace" font-size="10" fill="currentColor" opacity="0.1">2^n − A^m</text>
+          <text x="30" y="145" font-family="DM Mono, monospace" font-size="10" fill="currentColor" opacity="0.1">gcd(a,b)</text>
+          <text x="480" y="175" font-family="DM Mono, monospace" font-size="10" fill="currentColor" opacity="0.1">u + v√w</text>
+          <text x="100" y="200" font-family="DM Mono, monospace" font-size="10" fill="currentColor" opacity="0.09">∑ A^k · 2^j</text>
+        </svg>
+      </div>
+      <div class="hero-content">
+        <h1 class="hero-heading">Build your own <em>cycle</em></h1>
+        <p class="hero-sub">Choose how the numbers behave. The math handles the rest.</p>
+      </div>
     </div>
 
-    <div class="cards">
+    <div class="generators">
 
-      <a href="/collatz/" class="card card--collatz">
-        <div class="card-formula">
-          <span class="cf-a">A</span><span class="cf-x">x</span><span class="cf-op"> + </span><span class="cf-b">b</span>
-        </div>
-        <div class="card-body">
-          <div class="card-tag">Available</div>
-          <h2 class="card-title">Collatz</h2>
-          <p class="card-desc">The classic generalized Collatz construction. Choose a multiplier and define how many even steps sit between each odd operation. The starting number and offset are derived automatically.</p>
-          <div class="card-cta">Open generator <span class="card-arrow">→</span></div>
-        </div>
-      </a>
+      <div class="gen-group gen-group--collatz">
+        <div class="gen-group__label">Collatz</div>
+        <a href="/collatz/" class="gen-item">
+          <span class="gen-item__name">Standard</span>
+          <span class="gen-item__hint">Integer variables</span>
+        </a>
+        <a href="/collatz-irrational/" class="gen-item">
+          <span class="gen-item__name">Irrational &amp; Complex</span>
+          <span class="gen-item__hint">Multiplier of the form x + y√z</span>
+        </a>
+      </div>
 
-      <a href="/freestyle/" class="card card--freestyle">
-        <div class="card-formula">
-          <span class="cf-a">f</span><span class="cf-op">(</span><span class="cf-x">x</span><span class="cf-op">)</span>
-        </div>
-        <div class="card-body">
-          <div class="card-tag">Available</div>
-          <h2 class="card-title">Freestyle</h2>
-          <p class="card-desc">Define your own rules for odd and even numbers. Mix operations, chain conditions, and construct loops that don't follow the standard Collatz form.</p>
-          <div class="card-cta">Open generator <span class="card-arrow">→</span></div>
-        </div>
-      </a>
-
-      <a href="/irrational/" class="card card--irrational">
-        <div class="card-formula">
-          <span class="cf-a">α</span><span class="cf-x">x</span><span class="cf-op"> + </span><span class="cf-b">β</span>
-        </div>
-        <div class="card-body">
-          <div class="card-tag">Available</div>
-          <h2 class="card-title">Freestyle — Irrational &amp; Complex</h2>
-          <p class="card-desc">Use a multiplier of the form x + y√z. When z is negative you enter complex territory — the cycle arithmetic still holds exactly, displayed with the imaginary unit i.</p>
-          <div class="card-cta">Open generator <span class="card-arrow">→</span></div>
-        </div>
-      </a>
+      <div class="gen-group gen-group--freestyle">
+        <div class="gen-group__label">Freestyle</div>
+        <a href="/freestyle/" class="gen-item">
+          <span class="gen-item__name">Standard</span>
+          <span class="gen-item__hint">Integer variables</span>
+        </a>
+        <a href="/irrational/" class="gen-item">
+          <span class="gen-item__name">Irrational &amp; Complex</span>
+          <span class="gen-item__hint">Multiplier of the form x + y√z</span>
+        </a>
+      </div>
 
     </div>
+
+    <a href="https://www.collatzsurvivor.com" class="promo" target="_blank" rel="noopener">
+      <span class="promo-text">Try Collatz Survivor</span>
+    </a>
 
   </main>
 
-  <footer class="site-footer">
-    <span>Collatz Loops</span>
-  </footer>
+  <footer class="site-footer">Collatz Loops</footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">How it works</h2>
+        <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <h3>How cycles are built</h3>
+        <p>This site constructs sequences where an <strong>Ax + b</strong> operation alternates with a set of steps you define. You choose the multiplier <strong>A</strong> and what happens between each Ax + b. We calculate the value of <strong>b</strong> and the <strong>starting number</strong> automatically, so the sequence is guaranteed to return to where it began.</p>
+
+        <h3>Collatz vs Freestyle</h3>
+        <p><strong>Collatz</strong> follows the classic structure: after each Ax + b, divide by 2 until you reach an odd number. You choose how many times that division happens between each step. <strong>Freestyle</strong> allows you to multiply and then divide by any non-zero integer you wish after each Ax + b step.</p>
+
+        <h3>Standard vs Irrational &amp; Complex</h3>
+        <p>The <strong>standard</strong> generator supports integer variables and produces integer cycles. <strong>Irrational &amp; Complex</strong> supports a multiplier of the form x + y√z and the resulting cycle will also include irrational and/or complex numbers. Set z to a negative value to work with complex numbers.</p>
+
+        <h3>Reading the output</h3>
+        <p><span class="how-purple">Purple</span> rows are the start and end of the cycle. <span class="how-orange">Orange</span> rows are numbers fed into the Ax + b operation. Hover any truncated number to see its full value.</p>
+      </div>
+    </div>
+  </div>
 
   <script>
-    // Theme toggle
+    // Theme
     const themeBtns = document.querySelectorAll('.theme-btn');
     const savedTheme = localStorage.getItem('cl-theme') || 'dark';
     document.documentElement.dataset.theme = savedTheme;
@@ -109,6 +159,19 @@
         themeBtns.forEach(b => b.classList.toggle('active', b.dataset.theme === t));
       });
     });
+
+    // Modal
+    const backdrop = document.getElementById('modal-backdrop');
+    const howBtn   = document.getElementById('how-btn');
+    const closeBtn = document.getElementById('modal-close');
+
+    function openModal()  { backdrop.classList.add('is-open'); document.body.style.overflow = 'hidden'; }
+    function closeModal() { backdrop.classList.remove('is-open'); document.body.style.overflow = ''; }
+
+    howBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
   </script>
 
 </body>
